@@ -1,0 +1,56 @@
+
+
+<div class="card mt-5 ">
+    <div class="card-body classic">
+        <h2 class="text-center text-white">{{isineditmode? 'Update Student':'Add Student'}}</h2>
+        <form #tableform="ngForm" (ngSubmit)="onsubmit()">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input
+                ngModel
+                required
+                placeholder="Enter Your Name"
+                name="name"
+                type="text" class="form-control">
+            </div>
+
+             <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                ngModel
+                required
+             placeholder=" E-mail"
+                name="email"
+                type="text" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course</label>
+                <input
+                ngModel
+                required
+                 placeholder=" Add Course"
+                name="course"
+                type="text" class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="contact">Contact</label>
+                <input
+                ngModel
+                required
+                 placeholder=" Mobile No"
+                name="contact"
+                type="text" class="form-control">
+            </div>
+            <button
+            *ngIf="!isineditmode"
+            mat-raised-button color="primary" class="w-100 ">Add Student</button>
+            <button 
+            *ngIf="isineditmode"
+            (click)="onupdate()"
+            mat-raised-button color="warn" class="w-100">Update Student</button>
+
+        </form>
+    </div>
+</div>
